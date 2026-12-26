@@ -1292,54 +1292,49 @@ document.getElementById("year").textContent =
 </script>
 
 
-<!-- ASTRA AI CHAT -->
-<button id="astra-launcher" class="astra-launcher" aria-label="Buka ASTRA AI">
-  <span class="astra-launcher-icon">✦</span><span>ASTRA AI</span>
+<!-- ASTRA AI CHAT ASSISTANT -->
+<button id="astra-launcher" class="astra-launcher" type="button" aria-label="Buka ASTRA AI">
+  <span class="astra-spark">✦</span><span>ASTRA AI</span>
 </button>
-<section id="astra-panel" class="astra-panel" aria-label="ASTRA AI assistant" aria-hidden="true">
-  <header class="astra-header">
+<section id="astra-panel" class="astra-panel" aria-label="ASTRA AI" aria-hidden="true">
+  <header class="astra-head">
     <div class="astra-avatar">✦</div>
-    <div class="astra-heading"><strong>ASTRA AI</strong><small><i></i> AI Assistant AS-STAR</small></div>
-    <button id="astra-close" class="astra-close" aria-label="Tutup chat">×</button>
+    <div class="astra-head-copy"><strong>ASTRA AI</strong><small><i></i> Asisten AS-STAR Community</small></div>
+    <button id="astra-close" class="astra-close" type="button" aria-label="Tutup">×</button>
   </header>
-  <div id="astra-messages" class="astra-messages" aria-live="polite">
-    <div class="astra-message assistant">Halo! Aku ASTRA AI, asisten virtual AS-STAR Community. Ada yang ingin kamu ketahui tentang komunitas ini atau hal lainnya?</div>
+  <div id="astra-chat" class="astra-chat" aria-live="polite">
+    <div class="astra-bubble astra-bot">Halo! Aku ASTRA AI, asisten AS-STAR Community. Aku bisa membantu menjelaskan website, Project Center, dan media sosial yang tercantum di sini. ✨</div>
   </div>
-  <div class="astra-suggestions">
+  <div class="astra-prompts">
     <button type="button">Apa itu AS-STAR?</button>
-    <button type="button">Apa saja isi website ini?</button>
+    <button type="button">Apa isi Project Center?</button>
+    <button type="button">Media sosial admin</button>
   </div>
   <form id="astra-form" class="astra-form">
-    <textarea id="astra-input" rows="1" maxlength="2000" placeholder="Tulis pesan..." aria-label="Pesan untuk ASTRA AI" required></textarea>
-    <button id="astra-send" type="submit" aria-label="Kirim pesan">➤</button>
+    <input id="astra-input" type="text" maxlength="500" autocomplete="off" placeholder="Tulis pesan..." aria-label="Tulis pesan" required>
+    <button id="astra-send" type="submit" aria-label="Kirim">➤</button>
   </form>
-  <div class="astra-footnote">Jawaban AI dapat keliru. Jangan kirim data pribadi atau rahasia.</div>
+  <div class="astra-note">Asisten berbasis pengetahuan website. Jangan kirim data pribadi.</div>
 </section>
 <style>
-.astra-launcher{position:fixed;right:22px;bottom:88px;z-index:1500;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #65dfff90;border-radius:999px;background:linear-gradient(110deg,#1452a5,#087f9e);color:#fff;font:700 12px 'Poppins',sans-serif;letter-spacing:1px;box-shadow:0 8px 35px #168bff55;cursor:pointer;transition:.25s}
-.astra-launcher:hover{transform:translateY(-3px);box-shadow:0 12px 40px #168bff80}
-.astra-launcher-icon{font-size:19px}
-.astra-panel{position:fixed;right:22px;bottom:145px;z-index:1501;width:min(390px,calc(100vw - 28px));height:min(570px,calc(100dvh - 175px));display:none;flex-direction:column;overflow:hidden;border:1px solid #5bdcff70;border-radius:22px;background:#08152af5;backdrop-filter:blur(20px);box-shadow:0 20px 70px #0009,0 0 35px #168bff25;color:#f4f8ff;font-family:'Poppins',sans-serif}
-.astra-panel.open{display:flex;animation:astraIn .22s ease-out}
-@keyframes astraIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.astra-header{display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid #ffffff18;background:linear-gradient(110deg,#102c58,#0a3448)}
-.astra-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#398cff,#55e4ff);color:#061326;font-size:24px;box-shadow:0 0 20px #55e4ff55}
-.astra-heading{display:flex;flex-direction:column;gap:3px;flex:1}.astra-heading strong{font:700 14px 'Orbitron',sans-serif;letter-spacing:1px}.astra-heading small{font-size:10px;color:#a8c5e8}.astra-heading i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#52ffad;box-shadow:0 0 8px #52ffad}
-.astra-close{border:0;background:transparent;color:#d8eaff;font-size:27px;cursor:pointer;line-height:1}
-.astra-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
-.astra-message{max-width:88%;padding:11px 13px;border-radius:15px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.astra-message.assistant{align-self:flex-start;background:#142b4b;border:1px solid #ffffff12;color:#e5f1ff;border-top-left-radius:4px}
-.astra-message.user{align-self:flex-end;background:linear-gradient(120deg,#2366c2,#087f9e);color:white;border-top-right-radius:4px}
-.astra-message.error{border:1px solid #ff8c8c55;color:#ffd1d1}
-.astra-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 11px}
-.astra-suggestions button{border:1px solid #55dfff55;border-radius:20px;padding:7px 10px;background:#0d2745;color:#aeeaff;font:10px 'Poppins',sans-serif;cursor:pointer}
-.astra-form{display:flex;align-items:flex-end;gap:9px;padding:12px;border-top:1px solid #ffffff18;background:#091a31}
-.astra-form textarea{flex:1;resize:none;max-height:100px;border:1px solid #4b91c866;border-radius:13px;padding:11px 12px;background:#102541;color:#fff;font:12px 'Poppins',sans-serif;outline:none}
-.astra-form textarea:focus{border-color:#55e4ff}.astra-form textarea::placeholder{color:#829bbd}
-.astra-form button{width:40px;height:40px;border:0;border-radius:12px;background:linear-gradient(130deg,#398cff,#35c8e9);color:#fff;font-size:19px;cursor:pointer}
-.astra-form button:disabled{opacity:.5;cursor:wait}
-.astra-footnote{text-align:center;padding:0 10px 10px;color:#7893b7;font-size:9px}
-@media(max-width:480px){.astra-panel{right:10px;bottom:82px;height:min(590px,calc(100dvh - 100px));width:calc(100vw - 20px)}.astra-launcher{right:14px;bottom:78px}}
+.astra-launcher{position:fixed;right:20px;bottom:82px;z-index:1800;display:flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid #55e4ff88;border-radius:999px;background:linear-gradient(115deg,#174f9b,#087f9e);color:#fff;font:700 12px 'Poppins',sans-serif;letter-spacing:1px;box-shadow:0 8px 30px #168bff55;cursor:pointer}
+.astra-launcher:hover{transform:translateY(-2px);box-shadow:0 12px 34px #168bff77}
+.astra-spark{font-size:19px}
+.astra-panel{position:fixed;right:18px;bottom:145px;z-index:1801;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100dvh - 170px));display:none;flex-direction:column;overflow:hidden;border:1px solid #55dfff77;border-radius:21px;background:#08152af7;backdrop-filter:blur(18px);box-shadow:0 20px 65px #000a,0 0 30px #168bff22;color:#f4f8ff;font-family:'Poppins',sans-serif}
+.astra-panel.open{display:flex;animation:astraAppear .2s ease-out}
+@keyframes astraAppear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.astra-head{display:flex;align-items:center;gap:11px;padding:15px;background:linear-gradient(110deg,#102c58,#0a3448);border-bottom:1px solid #ffffff19}
+.astra-avatar{width:41px;height:41px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(140deg,#398cff,#55e4ff);color:#061326;font-size:23px}
+.astra-head-copy{display:flex;flex:1;flex-direction:column;gap:3px}.astra-head-copy strong{font:700 14px 'Orbitron',sans-serif;letter-spacing:1px}.astra-head-copy small{font-size:10px;color:#a8c5e8}.astra-head-copy i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#52ffad}
+.astra-close{border:0;background:transparent;color:#e4f2ff;font-size:27px;cursor:pointer}
+.astra-chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.astra-bubble{max-width:89%;padding:10px 12px;border-radius:14px;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.astra-bot{align-self:flex-start;background:#142b4b;border:1px solid #ffffff13;border-top-left-radius:4px;color:#e6f2ff}
+.astra-user{align-self:flex-end;background:linear-gradient(120deg,#2366c2,#087f9e);border-top-right-radius:4px;color:#fff}
+.astra-prompts{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}.astra-prompts button{border:1px solid #55dfff55;border-radius:18px;padding:7px 9px;background:#0d2745;color:#aeeaff;font:10px 'Poppins',sans-serif;cursor:pointer}
+.astra-form{display:flex;gap:8px;padding:11px;border-top:1px solid #ffffff18;background:#091a31}.astra-form input{min-width:0;flex:1;border:1px solid #4b91c866;border-radius:12px;padding:11px;background:#102541;color:#fff;font:12px 'Poppins',sans-serif;outline:none}.astra-form input:focus{border-color:#55e4ff}.astra-form input::placeholder{color:#829bbd}.astra-form button{width:40px;border:0;border-radius:11px;background:linear-gradient(130deg,#398cff,#35c8e9);color:#fff;font-size:19px;cursor:pointer}
+.astra-note{text-align:center;padding:0 8px 9px;color:#7893b7;font-size:9px}
+@media(max-width:480px){.astra-panel{right:10px;bottom:80px;width:calc(100vw - 20px);height:min(590px,calc(100dvh - 95px))}.astra-launcher{right:14px;bottom:76px}}
 </style>
 <script>
 (() => {
@@ -1348,68 +1343,62 @@ document.getElementById("year").textContent =
   const close = document.getElementById('astra-close');
   const form = document.getElementById('astra-form');
   const input = document.getElementById('astra-input');
-  const send = document.getElementById('astra-send');
-  const messages = document.getElementById('astra-messages');
-  const suggestions = document.querySelector('.astra-suggestions');
-  const history = [];
+  const chat = document.getElementById('astra-chat');
+  const prompts = document.querySelector('.astra-prompts');
 
-  function toggle(open) {
+  const answers = [
+    {keys:['halo','hai','hi','hello','assalamualaikum'], reply:'Halo juga! Ada yang ingin kamu ketahui tentang AS-STAR Community?'},
+    {keys:['apa itu as-star','tentang as-star','as-star itu','komunitas'], reply:'AS-STAR Community adalah komunitas yang diperkenalkan melalui website ini. Website menampilkan Project Center dan tautan media sosial admin.'},
+    {keys:['project center','project','proyek'], reply:'Di bagian Project Center terdapat beberapa kategori: Download Minecraft, Sosmed Admin, dan Mod Apk/Game. Buka bagian Project Center pada halaman utama untuk melihat tautannya.'},
+    {keys:['minecraft','download minecraft'], reply:'Website menyediakan bagian Download Minecraft di Project Center. Buka kartu tersebut untuk melihat tautan yang tersedia.'},
+    {keys:['sosmed','sosial media','media sosial','instagram','tiktok','youtube'], reply:'Media sosial admin yang tercantum di website adalah TikTok, Instagram, dan YouTube. Kamu bisa menemukannya di bagian Social Media.'},
+    {keys:['mod apk','game','aplikasi'], reply:'Kategori Mod Apk/Game tersedia di Project Center. Periksa tautan dan informasi pada kartu tersebut. Pastikan selalu berhati-hati saat mengunduh file dari internet.'},
+    {keys:['admin','pemilik','atar','siapa'], reply:'Website ini memperkenalkan Atar Bima Saputra dan menyebutnya sebagai pemilik grup AS-STAR.'},
+    {keys:['jam','waktu','tanggal','pukul'], reply:'Website memiliki jam digital yang menampilkan waktu lokal perangkat pengunjung.'},
+    {keys:['fitur','isi website','apa saja','menu'], reply:'Bagian utama website mencakup halaman perkenalan, Project Center, Social Media, jam digital, dan footer.'},
+    {keys:['terima kasih','makasih','thanks'], reply:'Sama-sama! Senang bisa membantu. ✨'},
+    {keys:['bantuan','help','cara'], reply:'Aku bisa membantu menjelaskan bagian-bagian website AS-STAR. Coba tanyakan tentang Project Center, Minecraft, media sosial, atau admin.'}
+  ];
+
+  function show(open) {
     panel.classList.toggle('open', open);
     panel.setAttribute('aria-hidden', String(!open));
     if (open) input.focus();
   }
-  launcher.addEventListener('click', () => toggle(!panel.classList.contains('open')));
-  close.addEventListener('click', () => toggle(false));
+  launcher.addEventListener('click', () => show(!panel.classList.contains('open')));
+  close.addEventListener('click', () => show(false));
 
-  function addMessage(text, role, extraClass='') {
-    const item = document.createElement('div');
-    item.className = `astra-message ${role} ${extraClass}`.trim();
-    item.textContent = text;
-    messages.appendChild(item);
-    messages.scrollTop = messages.scrollHeight;
-    return item;
+  function bubble(text, who) {
+    const node = document.createElement('div');
+    node.className = 'astra-bubble ' + (who === 'user' ? 'astra-user' : 'astra-bot');
+    node.textContent = text;
+    chat.appendChild(node);
+    chat.scrollTop = chat.scrollHeight;
   }
 
-  async function sendMessage(text) {
-    const clean = text.trim();
-    if (!clean || send.disabled) return;
-    addMessage(clean, 'user');
-    history.push({role:'user', content:clean});
-    input.value = '';
-    input.style.height = 'auto';
-    send.disabled = true;
-    const pending = addMessage('ASTRA sedang berpikir…', 'assistant');
-    try {
-      const response = await fetch('/api/chat', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({messages:history.slice(-12)})
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Server tidak dapat memproses pesan.');
-      pending.textContent = data.reply;
-      history.push({role:'assistant', content:data.reply});
-    } catch (error) {
-      pending.textContent = error.message || 'Koneksi bermasalah. Coba lagi nanti.';
-      pending.classList.add('error');
-      history.pop();
-    } finally {
-      send.disabled = false;
-      input.focus();
-      messages.scrollTop = messages.scrollHeight;
+  function answerFor(question) {
+    const q = question.toLowerCase().trim();
+    for (const item of answers) {
+      if (item.keys.some(key => q.includes(key))) return item.reply;
     }
+    return 'Aku belum menemukan informasi itu di pengetahuan website AS-STAR. Saat ini aku bisa menjelaskan Project Center, Minecraft, Mod Apk/Game, media sosial admin, dan informasi umum website.';
+  }
+
+  function send(text) {
+    const value = text.trim();
+    if (!value) return;
+    bubble(value, 'user');
+    input.value = '';
+    const reply = answerFor(value);
+    window.setTimeout(() => bubble(reply, 'bot'), 350);
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    sendMessage(input.value);
+    send(input.value);
   });
-  input.addEventListener('input', () => {
-    input.style.height = 'auto';
-    input.style.height = Math.min(input.scrollHeight, 100) + 'px';
-  });
-  suggestions.addEventListener('click', event => {
-    if (event.target.tagName === 'BUTTON') sendMessage(event.target.textContent);
+  prompts.addEventListener('click', event => {
+    if (event.target.tagName === 'BUTTON') send(event.target.textContent);
   });
 })();
 </script>
